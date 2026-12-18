@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import Login from "./components/Login";
+import Dashboard from "./components/Dashboard";
 import "./App.css";
 
 const AUTH_STORAGE_KEY = "form_builder_user";
@@ -38,31 +39,7 @@ function App() {
       {!user ? (
         <Login onLogin={handleLogin} />
       ) : (
-        <div className="dashboard-shell">
-          <header className="top-bar">
-            <div className="login-header" style={{ marginBottom: 0 }}>
-              <div className="brand-icon">F</div>
-              <h1 className="login-title">Dynamic Form Builder</h1>
-            </div>
-
-            <div className="user-area">
-              <span className="user-badge">
-                Welcome, <strong>{user.name}</strong>
-              </span>
-              <button type="button" className="btn-secondary" onClick={handleLogout}>
-                Logout
-              </button>
-            </div>
-          </header>
-
-          <main className="placeholder-body">
-            <h2>Login Complete!</h2>
-            <p>
-              Signed in as <strong>{user.email}</strong>. Ready for the next step: building the
-              Dynamic Form Builder components.
-            </p>
-          </main>
-        </div>
+        <Dashboard user={user} onLogout={handleLogout} />
       )}
     </div>
   );

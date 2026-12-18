@@ -1,13 +1,14 @@
 import { useState } from "react";
 import FormInput from "./FormInput";
 
-// Regular expression for basic email validation
+// Regular expressions for email and strong password validation
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const STRONG_PASSWORD_REGEX =
+  /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
 
 function Login({ onLogin }) {
   // Controlled component state stored in a single object
   const [formData, setFormData] = useState({
-    name: "",
     email: "",
     password: "",
   });
@@ -19,7 +20,7 @@ function Login({ onLogin }) {
   const [showPassword, setShowPassword] = useState(false);
 
   // Destructuring values from formData for easy access
-  const { name, email, password } = formData;
+  const { email, password } = formData;
 
   // Derived state: check if any error message currently exists
   const hasErrors = Object.values(errors).some((msg) => msg !== "");
@@ -42,15 +43,9 @@ function Login({ onLogin }) {
     }
   };
 
-  // Validate all fields before logging in
+  // Validate email and strong password before logging in
   const validateForm = () => {
     const newErrors = {};
-
-    if (!name.trim()) {
-      newErrors.name = "Full name is required.";
-    } else if (name.trim().length < 2) {
-      newErrors.name = "Full name must be at least 2 characters.";
-    }
 
     if (!email.trim()) {
       newErrors.email = "Email is required.";
@@ -60,8 +55,9 @@ function Login({ onLogin }) {
 
     if (!password) {
       newErrors.password = "Password is required.";
-    } else if (password.length < 6) {
-      newErrors.password = "Password must be at least 6 characters.";
+    } else if (!STRONG_PASSWORD_REGEX.test(password)) {
+      newErrors.password =
+        "Password must be 8+ chars with uppercase, lowercase, number, and symbol.";
     }
 
     setErrors(newErrors);
@@ -80,7 +76,6 @@ function Login({ onLogin }) {
     // Create a user object with a unique ID (Unique ID generation + Object manipulation)
     const loggedInUser = {
       id: Date.now().toString(),
-      name: name.trim(),
       email: email.trim(),
       loggedInAt: new Date().toISOString(),
     };
@@ -99,17 +94,6 @@ function Login({ onLogin }) {
 
       <form onSubmit={handleSubmit} noValidate>
         <FormInput
-          label="Full Name"
-          name="name"
-          type="text"
-          value={name}
-          onChange={handleChange}
-          placeholder="Enter your full name"
-          required
-          error={errors.name}
-        />
-
-        <FormInput
           label="Email"
           name="email"
           type="email"
@@ -126,7 +110,7 @@ function Login({ onLogin }) {
           type={showPassword ? "text" : "password"}
           value={password}
           onChange={handleChange}
-          placeholder="Minimum 6 characters"
+          placeholder="Enter a strong password"
           required
           error={errors.password}
           rightElement={
