@@ -80,7 +80,6 @@ function Login({ onLogin }) {
       loggedInAt: new Date().toISOString(),
     };
 
-    // Component communication: send user data up to App.jsx
     onLogin(loggedInUser);
   };
 
