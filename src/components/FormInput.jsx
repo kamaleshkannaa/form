@@ -1,4 +1,4 @@
-// Reusable controlled input component (Component Reusability + Destructuring + Spread operator)
+// Reusable controlled input component (uses destructuring and rest props)
 function FormInput({
   label,
   name,
@@ -9,6 +9,7 @@ function FormInput({
   required = false,
   error = "",
   rightElement = null,
+  ...rest
 }) {
   return (
     <div className="form-group">
@@ -26,6 +27,7 @@ function FormInput({
           onChange={onChange}
           placeholder={placeholder}
           className={`form-input ${error ? "input-error" : ""}`}
+          {...rest}
         />
         {rightElement}
       </div>
